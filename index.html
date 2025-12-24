@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>아시아 국가 정보 - UN 컨셉</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Noto Sans KR 폰트 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <a class="navbar-brand" href="index.html">
+            <i class="fas fa-globe-asia"></i> 아시아 국가 정보
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item active">
+                    <a class="nav-link" href="index.html">홈 <span class="sr-only">(current)</span></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">정보</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">문의</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">아시아 국가 정보</h1>
+        <div class="row">
+            <!-- 대한민국 -->
+            <div class="col-md-4 mb-4">
+                <a href="country/korea.html" class="card country-card">
+                    <img src="img/korea.jpg" class="card-img-top" alt="대한민국 대표 이미지">
+                    <div class="card-body">
+                        <h5 class="card-title">대한민국</h5>
+                        <p class="card-text">자세히 보기 <i class="fas fa-arrow-right"></i></p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 일본 -->
+            <div class="col-md-4 mb-4">
+                <a href="country/japan.html" class="card country-card">
+                    <img src="img/japan.jpg" class="card-img-top" alt="일본 대표 이미지">
+                    <div class="card-body">
+                        <h5 class="card-title">일본</h5>
+                        <p class="card-text">자세히 보기 <i class="fas fa-arrow-right"></i></p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 중국 -->
+            <div class="col-md-4 mb-4">
+                <a href="country/china.html" class="card country-card">
+                    <img src="img/china.jpg" class="card-img-top" alt="중국 대표 이미지">
+                    <div class="card-body">
+                        <h5 class="card-title">중국</h5>
+                        <p class="card-text">자세히 보기 <i class="fas fa-arrow-right"></i></p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 다른 국가 정보 추가 -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2023 아시아 국가 정보. All rights reserved.</p>
+    </footer>
+
+    <!-- Bootstrap JS, jQuery, Popper.js -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>
+$(document).ready(function() {
+    $('.country-card').on('click', function(e) {
+        e.preventDefault(); // 링크 이동을 막습니다.
+        var href = $(this).attr('href'); // 이동할 링크 주소를 가져옵니다.
+
+        // 두둥실 애니메이션 효과 추가
+        $(this).addClass('animate');
+        setTimeout(function() {
+            window.location.href = href; // 애니메이션이 끝난 후 페이지 이동
+        }, 500); // 0.5초 후 이동
+    });
+});
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* UN 컨셉에 맞는 색상 팔레트 */
+.navbar-dark .navbar-brand {
+    color: white;
+}
+
+.country-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    overflow: hidden;
+    position: relative;
+    color: inherit;
+    text-decoration: none;
+}
+
+.country-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.card-img-top {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.country-card:hover .card-img-top {
+    transform: scale(1.1);
+}
+
+.card-body {
+    text-align: center;
+    padding: 20px;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.card-text {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+/* 화살표 아이콘 */
+.card-text i {
+    margin-left: 5px;
+}
+
+/* 두둥실 애니메이션 효과 */
+.country-card.animate {
+    animation: float 0.5s ease-in-out;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+.footer {
+    background-color: #343a40;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대한민국 정보 - UN 컨셉</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- Noto Sans KR 폰트 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="../index.html">
+            <i class="fas fa-globe-asia"></i> 아시아 국가 정보
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="../index.html">홈</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">정보</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">문의</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="container mt-5">
+        <h1 class="mb-4">대한민국 정보</h1>
+        <img src="../img/korea.jpg" alt="대한민국 대표 이미지" class="img-fluid rounded mb-4">
+
+        <p>대한민국은 동아시아에 위치한 나라로, 수도는 서울입니다. 인구는 약 5,100만 명이며, 한국어를 사용합니다.</p>
+        <p>역동적인 문화와 첨단 기술이 공존하며, 아름다운 자연경관과 다양한 볼거리를 제공합니다.</p>
+
+        <h2>주요 정보</h2>
+        <ul>
+            <li>수도: 서울</li>
+            <li>인구: 약 5,100만 명</li>
+            <li>언어: 한국어</li>
+            <li>통화: 원 (KRW)</li>
+            <li>국가 코드: KR</li>
+        </ul>
+
+        <h2>역사</h2>
+        <p>대한민국의 역사는 기원전 고조선 시대부터 시작되었으며, 삼국시대, 고려, 조선을 거쳐 현재에 이르렀습니다.</p>
+
+        <h2>문화</h2>
+        <p>한국 문화는 전통과 현대가 조화를 이루고 있으며, K-Pop, 드라마, 영화 등 다양한 분야에서 세계적으로 인기를 얻고 있습니다.</p>
+
+        <h2>경제</h2>
+        <p>대한민국은 제조업과 정보통신 기술이 발달한 경제 강국입니다.</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2023 아시아 국가 정보. All rights reserved.</p>
+    </footer>
+
+    <!-- Bootstrap JS, jQuery, Popper.js -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../js/script.js"></script>
+</body>
+</html>
